@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : luksmeta
+version     : "11"
+release     : 1
+homepage    : https://github.com/latchset/luksmeta
+upstreams   :
+    - https://github.com/latchset/luksmeta/archive/refs/tags/v11.tar.gz : a24eac0292b2f3f8f209a30dd7cd3da3be7814cb9b138575a77ef7bc8e7829df
+summary     : Simple library for storing metadata in the LUKSv1 header
+description : |
+    LUKSMeta's on-disk format consists of a header block, followed by 0-8 data blocks. Each block is aligned to 4096 bytes. The LUKSMeta header contains a checksum (CRC32c) of itself and of each data block to detect data corruption. Each data block is also given a 16 byte UUID type to uniquely identify the contents of the block.
+license     :
+    - LGPL-2.1-or-later
+    - LGPL-2.1-only
+builddeps   :
+    - binary(a2x)
+    - pkgconfig(libcryptsetup)
+environment : |
+    %export_docbook_catalogs
+setup       : |
+    %reconfigure
+build       : |
+    %make
+install     : |
+    %make_install

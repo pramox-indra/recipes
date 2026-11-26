@@ -1,0 +1,50 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"luksmeta": {
+			"build-depends": [
+				"binary(a2x)",
+				"pkgconfig(libcryptsetup)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libcryptsetup.so.12(x86_64))"
+			],
+			"files": [
+				"/usr/bin/luksmeta",
+				"/usr/lib/libluksmeta.so.0",
+				"/usr/lib/libluksmeta.so.0.0.0",
+				"/usr/share/man/man8/luksmeta.8"
+			],
+			"name": "luksmeta",
+			"provides": [
+				"binary(luksmeta)",
+				"soname(libluksmeta.so.0(x86_64))"
+			]
+		},
+		"luksmeta-devel": {
+			"build-depends": [
+				"binary(a2x)",
+				"pkgconfig(libcryptsetup)"
+			],
+			"depends": [
+				"luksmeta",
+				"pkgconfig(libcryptsetup)"
+			],
+			"files": [
+				"/usr/include/luksmeta.h",
+				"/usr/lib/libluksmeta.so",
+				"/usr/lib/pkgconfig/luksmeta.pc"
+			],
+			"name": "luksmeta-devel",
+			"provides": [
+				"pkgconfig(luksmeta)"
+			]
+		}
+	},
+	"source-name": "luksmeta",
+	"source-release": "1",
+	"source-version": "11"
+}
