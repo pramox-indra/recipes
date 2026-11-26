@@ -1,0 +1,96 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"jose": {
+			"build-depends": [
+				"binary(a2x)",
+				"binary(jq)",
+				"binary(xsltproc)",
+				"pkgconfig(jansson)",
+				"pkgconfig(libcrypto)",
+				"pkgconfig(zlib)",
+				"python(asciidoc)"
+			],
+			"depends": [
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libcrypto.so.4(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libjansson.so.4(x86_64))",
+				"soname(libz.so.1(x86_64))"
+			],
+			"files": [
+				"/usr/bin/jose",
+				"/usr/lib/libjose.so.0",
+				"/usr/lib/libjose.so.0.0.0",
+				"/usr/share/licenses/jose/COPYING",
+				"/usr/share/man/man1/jose-alg.1",
+				"/usr/share/man/man1/jose-b64-dec.1",
+				"/usr/share/man/man1/jose-b64-enc.1",
+				"/usr/share/man/man1/jose-fmt.1",
+				"/usr/share/man/man1/jose-jwe-dec.1",
+				"/usr/share/man/man1/jose-jwe-enc.1",
+				"/usr/share/man/man1/jose-jwe-fmt.1",
+				"/usr/share/man/man1/jose-jwk-eql.1",
+				"/usr/share/man/man1/jose-jwk-exc.1",
+				"/usr/share/man/man1/jose-jwk-gen.1",
+				"/usr/share/man/man1/jose-jwk-pub.1",
+				"/usr/share/man/man1/jose-jwk-thp.1",
+				"/usr/share/man/man1/jose-jwk-use.1",
+				"/usr/share/man/man1/jose-jws-fmt.1",
+				"/usr/share/man/man1/jose-jws-sig.1",
+				"/usr/share/man/man1/jose-jws-ver.1",
+				"/usr/share/man/man1/jose.1"
+			],
+			"name": "jose",
+			"provides": [
+				"binary(jose)",
+				"soname(libjose.so.0(x86_64))"
+			]
+		},
+		"jose-devel": {
+			"build-depends": [
+				"binary(a2x)",
+				"binary(jq)",
+				"binary(xsltproc)",
+				"pkgconfig(jansson)",
+				"pkgconfig(libcrypto)",
+				"pkgconfig(zlib)",
+				"python(asciidoc)"
+			],
+			"depends": [
+				"jose",
+				"pkgconfig(jansson)",
+				"pkgconfig(libcrypto)",
+				"pkgconfig(zlib)"
+			],
+			"files": [
+				"/usr/include/jose/b64.h",
+				"/usr/include/jose/cfg.h",
+				"/usr/include/jose/io.h",
+				"/usr/include/jose/jose.h",
+				"/usr/include/jose/jwe.h",
+				"/usr/include/jose/jwk.h",
+				"/usr/include/jose/jws.h",
+				"/usr/include/jose/openssl.h",
+				"/usr/lib/libjose.so",
+				"/usr/lib/pkgconfig/jose.pc",
+				"/usr/share/man/man3/jose_b64.3",
+				"/usr/share/man/man3/jose_cfg.3",
+				"/usr/share/man/man3/jose_io.3",
+				"/usr/share/man/man3/jose_io_t.3",
+				"/usr/share/man/man3/jose_jwe.3",
+				"/usr/share/man/man3/jose_jwk.3",
+				"/usr/share/man/man3/jose_jws.3"
+			],
+			"name": "jose-devel",
+			"provides": [
+				"pkgconfig(jose)"
+			]
+		}
+	},
+	"source-name": "jose",
+	"source-release": "1",
+	"source-version": "15"
+}

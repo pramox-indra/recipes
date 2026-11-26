@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : jose
+version     : "15"
+release     : 1
+homepage    : https://github.com/latchset/jose
+upstreams   :
+    - https://github.com/latchset/jose/archive/refs/tags/v15.tar.gz : d480f1f30dc11b7e81cd2939f9f0ef512090b131a11f68595483a2de0550fa89
+summary     : C-language implementation of Javascript Object Signing and Encryption
+description : |
+    José is a C-language implementation of the Javascript Object Signing and Encryption standards.
+    Specifically, José aims towards implementing the following RFC standards:
+    JWS (7515), JWE(7516), JWK (7517), JWA (7518), JWT (7519), Examples of JOSE (7520), JWK thumbprint (7638).
+    José is extensively tested against the RFC test vectors.
+license     :
+    - Apache-2.0
+networking  : true
+builddeps   :
+    - binary(a2x)
+    - binary(jq)
+    - pkgconfig(jansson)
+    - pkgconfig(libcrypto)
+    - pkgconfig(zlib)
+    - python(asciidoc)
+rundeps     :
+    - soname(libssl.so.4(x86_64))
+    - soname(libjansson.so.4(x86_64))
+environment : |
+    %export_docbook_catalogs
+setup       : |
+    %meson
+build       : |
+    %ninja
+install     : |
+    %ninja_install
+#check       : |
+#    %meson_test

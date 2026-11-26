@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+releases:
+  id: 11761
+  rss: https://github.com/latchset/jose/releases.atom
+security:
+  cpe:
+  - vendor: latchset
+    product: jose
