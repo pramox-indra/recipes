@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : clevis-pin-tpm2
+version     : "0.5.5"
+release     : 1
+homepage    : https://github.com/latchset/clevis-pin-tpm2
+upstreams   :
+    - https://github.com/latchset/clevis-pin-tpm2/archive/refs/tags/v0.5.5.tar.gz : ee3d139e44110a810f8e537022e9226c4eb7f5f72f426cb89af6dfa4ea06b7ac
+summary     : Rewritten Clevis TPM2 PIN
+description : |
+    This rewrite supports all previously encrypted values of the PCR-only clevis TPM2 PIN. Additionally, it supports Authorized Policies to delegate authorization of PCR values to an external party.
+license     :
+    - CC0-1.0
+    - MIT
+builddeps   :
+    - pkgconfig(openssl)
+    - pkgconfig(tss2-sys)
+networking  : true
+setup       : |
+    # --locked/--frozen isn't supported because no Cargo.lock
+    cargo fetch
+build       : |
+    %cargo_build
+install     : |
+    %cargo_install
+#check       : |
+#    Tests require /dev/tpmrm0
+#    %cargo_test
