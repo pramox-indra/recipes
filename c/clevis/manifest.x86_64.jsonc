@@ -1,0 +1,60 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"clevis": {
+			"build-depends": [
+				"binary(a2x)",
+				"binary(jq)",
+				"binary(luksmeta)",
+				"pkgconfig(bash-completion)",
+				"pkgconfig(jansson)",
+				"pkgconfig(jose)",
+				"pkgconfig(libcryptsetup)",
+				"sysbinary(cryptsetup)"
+			],
+			"depends": [
+				"binary(clevis-tpm2-pin)",
+				"binary(jose)",
+				"binary(luksmeta)",
+				"interpreter(/usr/lib/ld-linux-x86-64.so.2(x86_64))",
+				"soname(libc.so.6(x86_64))",
+				"soname(libcrypto.so.4(x86_64))",
+				"soname(libcryptsetup.so.12(x86_64))",
+				"soname(libgcc_s.so.1(x86_64))",
+				"soname(libjansson.so.4(x86_64))",
+				"soname(libjose.so.0(x86_64))"
+			],
+			"files": [
+				"/usr/bin/clevis",
+				"/usr/bin/clevis-decrypt",
+				"/usr/bin/clevis-decrypt-file",
+				"/usr/bin/clevis-decrypt-null",
+				"/usr/bin/clevis-decrypt-sss",
+				"/usr/bin/clevis-encrypt-file",
+				"/usr/bin/clevis-encrypt-null",
+				"/usr/bin/clevis-encrypt-sss",
+				"/usr/lib/sysusers.d/clevis.conf",
+				"/usr/share/bash-completion/completions/clevis",
+				"/usr/share/man/man1/clevis-decrypt.1",
+				"/usr/share/man/man1/clevis-encrypt-file.1",
+				"/usr/share/man/man1/clevis-encrypt-sss.1",
+				"/usr/share/man/man1/clevis.1"
+			],
+			"name": "clevis",
+			"provides": [
+				"binary(clevis)",
+				"binary(clevis-decrypt)",
+				"binary(clevis-decrypt-file)",
+				"binary(clevis-decrypt-null)",
+				"binary(clevis-decrypt-sss)",
+				"binary(clevis-encrypt-file)",
+				"binary(clevis-encrypt-null)",
+				"binary(clevis-encrypt-sss)"
+			]
+		}
+	},
+	"source-name": "clevis",
+	"source-release": "2",
+	"source-version": "25"
+}

@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : clevis
+version     : "25"
+release     : 2
+homepage    : https://github.com/latchset/clevis
+upstreams   :
+    - https://github.com/latchset/clevis/releases/download/v25/clevis-25.tar.xz : 14c07dbdedec9d32896a50cfda6862d4853f51ac069f30708470954956a3929f
+summary     : Automated Encryption Framework
+description : |
+    Clevis is a pluggable framework for automated decryption.
+    It can be used for various purposes including automated LUKS unlocking
+    based on TPM 1 & 2, PKCS11, tang (network/server binding).
+    It also supports sss which allows one to combine multiple methods in any combination, providing sophisticated policies.
+license     :
+    - cryptsetup-OpenSSL-exception
+    - GPL-3.0-only
+builddeps   :
+    - binary(a2x)
+    - binary(jq)
+    - binary(luksmeta)
+    - pkgconfig(bash-completion)
+    - pkgconfig(jansson)
+    - pkgconfig(jose)
+    - pkgconfig(libcryptsetup)
+    - sysbinary(cryptsetup)
+rundeps     :
+    - binary(clevis-tpm2-pin)
+    - binary(jose)
+    - binary(luksmeta)
+    - soname(libcryptsetup.so.12(x86_64))
+    - soname(libjansson.so.4(x86_64))
+environment : |
+    PATH="/usr/sbin:$PATH"
+    %export_docbook_catalogs
+setup       : |
+    %meson
+build       : |
+    %ninja
+install     : |
+    %ninja_install
+    %sysusers 'u  clevis - "Clevis" -'
+    %sysusers 'g  clevis - "Clevis" -'
