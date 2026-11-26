@@ -1,0 +1,123 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : clevis
+version     : "25"
+release     : 2
+homepage    : https://github.com/latchset/clevis
+upstreams   :
+    - https://github.com/latchset/clevis/releases/download/v25/clevis-25.tar.xz : 14c07dbdedec9d32896a50cfda6862d4853f51ac069f30708470954956a3929f
+summary     : Automated Encryption Framework
+description : |
+    Clevis is a pluggable framework for automated decryption.
+    It can be used for various purposes including automated LUKS unlocking
+    based on TPM 1 & 2, PKCS11, tang (network/server binding).
+    It also supports sss which allows one to combine multiple methods in any combination, providing sophisticated policies.
+license     :
+    - cryptsetup-OpenSSL-exception
+    - GPL-3.0-only
+builddeps   :
+    - binary(a2x)
+    - binary(desktop-file-validate)
+    - binary(jq)
+    - binary(lsof)
+    - binary(socat)
+    - pkgconfig(audit)
+    - pkgconfig(dracut)
+    - pkgconfig(bash-completion)
+    - pkgconfig(jansson)
+    - pkgconfig(jose)
+    - pkgconfig(libcryptsetup)
+    - pkgconfig(libpcsclite)
+    - pkgconfig(luksmeta)
+    - pkgconfig(openssl)
+    - pkgconfig(pwquality)
+    - pkgconfig(tss2-sys)
+    - pkgconfig(udisks2)
+    - sysbinary(cryptsetup)
+rundeps     :
+    - binary(clevis-tpm2-pin)
+    - binary(jose)
+    - binary(jq)
+    - name(libpwquality)
+    - soname(libcryptsetup.so.12(x86_64))
+    - soname(libjansson.so.4(x86_64))
+environment : |
+    PATH="/usr/sbin:$PATH"
+    %export_docbook_catalogs
+setup       : |
+    %meson \
+      -Dtpm1=disabled \
+      -Dpkcs11=disabled
+    # Above features require pkcs11-tool, opensc as well as tpm1 binary
+    # TPM-2 pin is automatic, is disabled here because alternate pin is used
+    # tpm2 binary better be packaged anyway
+build       : |
+    %ninja
+install     : |
+    %ninja_install
+    %install_dir "%(installroot)%(datadir)/xdg/autostart"
+    mv "%(installroot)/etc/xdg/autostart/clevis-luks-udisks2.desktop" \
+       "%(installroot)%(datadir)/xdg/autostart/clevis-luks-udisks2.desktop"
+    %sysusers 'u  clevis - "Clevis" -'
+    %sysusers 'g  clevis - "Clevis" -'
+    # TODO: initramfs fragment with clevis
+    # export installroot="%(installroot)" pkgdir="%(pkgdir)"
+    # source %(pkgdir)/initramfs.sh
+    # The script contains only functions, executed here.
+packages    :
+    - "clevis-luks"   :
+        summary : LUKS unlocking tools for clevis
+        rundeps :
+#            - name(clevis-pin-tpm1)
+            - name(clevis)
+            - sysbinary(cryptsetup)
+        paths   :
+            - /usr/share/man/man1/clevis-luks-*
+            - /usr/share/man/man7/clevis-luks-*
+            - /usr/bin/clevis-luks-*
+            - /usr/lib/clevis/clevis-luks-*
+            - /usr/lib/systemd/system/clevis-luks-*
+#    - "clevis-initrd" :
+#        summary : clevis LUKS unlocking -- initrd fragment
+#        rundeps :
+#            - clevis-luks
+#        paths   :
+#            - /usr/lib/kernel/initrd.d/XX-clevis.initrd
+    - "clevis-udisks2":
+        summary : UDisks2 integration for clevis
+        rundeps :
+            - name(clevis-luks)
+        paths   :
+            - /usr/share/xdg/autostart/clevis-luks-udisks2.desktop
+            - /usr/lib/clevis/clevis-luks-udisks2
+    - "clevis-dracut" :
+        summary : Dracut modules for clevis
+        rundeps :
+            - binary(dracut)
+        paths   :
+            - /usr/lib/dracut
+#  - "clevis-pin-pkcs11":
+#       summary : PKCS-11 pin for clevis
+#       rundeps :
+#           - name(pcsclite)
+#           - binary(socat)
+#           - binary(openssl)
+#       paths   :
+#           - /usr/lib/clevis/clevis-luks-pkcs11-*
+#           - /usr/bin/clevis-encrypt-pkcs11
+#           - /usr/bin/clevis-decrypt-pkcs11
+#           - /usr/bin/clevis-pkcs11-*
+#           - /usr/lib/systemd/system/clevis-luks-pkcs11-askpass.*
+#           - /usr/share/man/man1/clevis-encrypt-pkcs11.1*
+#   - "clevis-pin-tpm1":
+#        summary : TPM 1.2 pin for clevis
+#        rundeps :
+#           - binary(luksmeta)
+#        paths   :
+#            - /usr/bin/clevis-encrypt-tpm1
+#            - /usr/bin/clevis-decrypt-tpm1
+#            - /usr/lib/libclevis-tpm1-tcsd-preload.so
+#            - /usr/lib/clevis/clevis-luks-tpm1-functions
+#            - /usr/lib/systemd/system/tcsd.service.d/clevis-tcsd.conf
+#            - /usr/share/man/man1/clevis-encrypt-tpm1.1*
