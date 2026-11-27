@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : llhttp
+version     : "9.4.4"
+release     : 2
+homepage    : https://github.com/nodejs/llhttp
+upstreams   :
+    - git|https://github.com/nodejs/llhttp.git : 74571d7758404ee3455ff3e107ae62ae6eeb0501
+summary     : HTTP parser to llparse
+description : |
+    HTTP parser to llparse
+license     :
+    - MIT
+builddeps   :
+    - binary(npm)
+    - binary(cmake)
+networking  : true
+setup       : |
+    echo -e "THIS DIR IS %(workdir)\n\n\n\n\n\n"
+    ls
+    echo -e "\n\n\n\n\n\n\nEND OF LS\n\n\n\n\n\n"
+    npm ci --help
+    npm ci
+build       : |
+    %make
+install     : |
+    %make_install

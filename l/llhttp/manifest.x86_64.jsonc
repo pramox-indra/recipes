@@ -1,0 +1,27 @@
+/** Human readable report. This is not consumed by boulder */
+{
+	"manifest-version": "0.2",
+	"packages": {
+		"llhttp": {
+			"build-depends": [
+				"binary(cmake)",
+				"binary(npm)"
+			],
+			"depends": [
+				"soname(libc.so.6(x86_64))"
+			],
+			"files": [
+				"/usr/local/include/llhttp.h",
+				"/usr/local/lib/libllhttp.a",
+				"/usr/local/lib/libllhttp.so"
+			],
+			"name": "llhttp",
+			"provides": [
+				"soname(lib/libllhttp.so(x86_64))"
+			]
+		}
+	},
+	"source-name": "llhttp",
+	"source-release": "2",
+	"source-version": "9.4.4"
+}
