@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : ionrs
+version     : "0.2.0"
+release     : 1
+homepage    : https://github.com/ionrs/ionrs
+upstreams   :
+    - https://github.com/ionrs/ionrs/archive/refs/tags/v0.2.0.tar.gz : 080190b5a5ca0490a4f8a9d28a7e345ef2c6b614b862f709494c3abeaf9c2e14
+summary     : A fast, embeddable scripting language for Rust applications.
+description : |
+    Ion is designed for embedding in Rust programs — like Lua for game engines, but with Rust-flavored syntax and strong typing. It features a tree-walk interpreter and an optimizing bytecode VM, Serde-native host integration, a native Tokio async runtime, and a rich standard library.
+license     : MIT
+networking  : true
+setup       : |
+    # --locked/--frozen fails because no Cargo.lock
+    cargo fetch
+build       : |
+    %cargo_build --all-features
+install     : |
+    %cargo_install ion ion-lsp
+check       : |
+    %cargo_test
+    %(cargo_target_dir)/ion %(workdir)/tests/scripts/smoke.ion
