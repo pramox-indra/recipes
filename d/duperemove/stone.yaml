@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 aerynOS Developers
+# SPDX-License-Identifier: MPL-2.0
+
+name        : duperemove
+version     : "0.15.2"
+release     : 1
+homepage    : https://github.com/markfasheh/duperemove
+upstreams   :
+    - https://github.com/markfasheh/duperemove/archive/refs/tags/v0.15.2.tar.gz : 27809aa91b7b9b7d0810e5329614bf80af2c48e917781e682a3fbcf61fa274da
+summary     : Tools for deduping file systems
+description : |
+    Duperemove is a simple tool for finding duplicated extents and submitting them for deduplication. When given a
+    list of files it will hash their contents on an extent by extent basis and compare those hashes to each other,
+    finding and categorizing extents that match each other. Optionally, a per-block hash can be applied for further
+    duplication lookup. When given the -d option, duperemove will submit those extents for deduplication using the
+    Linux kernel FIDEDUPRANGE ioctl.
+
+    Duperemove can store the hashes it computes in a 'hashfile'. If given an existing hashfile, duperemove will only
+    compute hashes for those files which have changed since the last run. Thus you can run duperemove repeatedly on
+    your data as it changes, without having to re-checksum unchanged data.
+
+license     :
+    - GPL-2.0-or-later
+    - GPL-2.0-only
+builddeps   :
+    - pkgconfig(blkid)
+    - pkgconfig(glib-2.0)
+    - pkgconfig(libbsd)
+    - pkgconfig(libxxhash)
+    - pkgconfig(mount)
+    - pkgconfig(sqlite3)
+    - pkgconfig(uuid)
+build       : |
+    %make
+install     : |
+    %make_install PREFIX=%(prefix)
